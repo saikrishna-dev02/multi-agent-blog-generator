@@ -19,6 +19,7 @@ except (KeyError, FileNotFoundError):
 if not api_key:
     st.info("Please configure GOOGLE_API_KEY in your environment or Streamlit Secrets.")
     st.stop()
+os.environ["GOOGLE_API_KEY"] = api_key
 
 if "blog_graph" not in st.session_state:
     st.session_state.blog_graph = build_blog_graph()
