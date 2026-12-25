@@ -11,8 +11,13 @@ load_dotenv()
 st.set_page_config(page_title="Blog Generator", page_icon="✍️")
 st.title("Blog Generator")
 
-if not os.getenv("GOOGLE_API_KEY"):
-    st.info("Add GOOGLE_API_KEY to your .env file, then restart Streamlit.")
+try:
+    api_key = st.secrets["GOOGLE_API_KEY"]
+except (KeyError, FileNotFoundError):
+    api_key = os.getenv("GOOGLE_API_KEY")
+
+if not api_key:
+    st.info("Please configure GOOGLE_API_KEY in your environment or Streamlit Secrets.")
     st.stop()
 
 if "blog_graph" not in st.session_state:
